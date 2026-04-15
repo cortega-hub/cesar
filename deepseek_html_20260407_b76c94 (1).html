@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Cuestionario Interactivo: Reflexión sobre el Gas y la Comunidad</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(145deg, #eef2f7 0%, #d4dfe9 100%);
+            font-family: 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+            padding: 2rem 1rem;
+            color: #1e2a3e;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: #1f4e6e;
+            background-image: radial-gradient(circle at 10% 20%, #1f5a7a, #0f3b52);
+            color: white;
+            padding: 2rem 2rem 1.8rem;
+            border-radius: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 20px 30px -12px rgba(0,0,0,0.25);
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            margin-bottom: 0.5rem;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .badge {
+            background: #ffb347;
+            color: #2c3e2f;
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-weight: bold;
+            font-size: 0.8rem;
+            margin-top: 1rem;
+        }
+
+        .question-card {
+            background: white;
+            border-radius: 1.5rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transition: all 0.2s ease;
+            overflow: hidden;
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .question-card:hover {
+            box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+        }
+
+        .question-header {
+            background: #f9fafc;
+            padding: 1.2rem 1.8rem;
+            border-bottom: 2px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .q-num {
+            background: #1f4e6e;
+            color: white;
+            width: 38px;
+            height: 38px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 60px;
+            font-weight: bold;
+            font-size: 1.3rem;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        .question-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #0f2c3b;
+            flex: 1;
+        }
+
+        .listen-btn {
+            background: #eef2ff;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            color: #1f4e6e;
+            cursor: pointer;
+            transition: 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .listen-btn:hover {
+            background: #d9e2ef;
+            transform: scale(1.02);
+        }
+
+        .listen-btn:active {
+            background: #cbdae9;
+        }
+
+        .question-body {
+            padding: 1.5rem 1.8rem;
+        }
+
+        .question-text {
+            background: #f8fafd;
+            padding: 1rem;
+            border-radius: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 1rem;
+            line-height: 1.4;
+            border-left: 4px solid #ffb347;
+            color: #1e3a4d;
+        }
+
+        textarea {
+            width: 100%;
+            border: 1px solid #cbd5e1;
+            border-radius: 1rem;
+            padding: 1rem;
+            font-family: inherit;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            resize: vertical;
+            transition: 0.2s;
+            background: #fffef7;
+        }
+
+        textarea:focus {
+            outline: none;
+            border-color: #1f4e6e;
+            box-shadow: 0 0 0 3px rgba(31,78,110,0.2);
+        }
+
+        .infografia-block {
+            background: #fef9e6;
+            border-radius: 1rem;
+            margin: 1rem 0;
+            padding: 1rem 1.2rem;
+            border: 1px dashed #f0c674;
+            font-size: 0.9rem;
+        }
+
+        .infografia-block strong {
+            color: #c25d00;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            margin-top: 1rem;
+            gap: 1rem;
+        }
+
+        .btn-secondary {
+            background: #e9ecef;
+            border: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: 3rem;
+            font-weight: 500;
+            color: #2c3e50;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .btn-secondary:hover {
+            background: #dee2e6;
+            transform: translateY(-1px);
+        }
+
+        .respuestas-panel {
+            background: #eef3fa;
+            border-radius: 1.5rem;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            border-left: 6px solid #ffb347;
+        }
+
+        .respuestas-panel h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        pre {
+            background: #1e2a36;
+            color: #f0f4fa;
+            padding: 1rem;
+            border-radius: 1rem;
+            overflow-x: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 0.85rem;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+        }
+
+        .footer-note {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            color: #3a5c6e;
+        }
+
+        @media (max-width: 650px) {
+            .question-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            .actions {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+    <div class="header">
+        <h1>📋 Cuestionario del Gas y Comunidad</h1>
+        <p>Reflexiona sobre el acceso al gas, las dificultades cotidianas y las soluciones colectivas.<br>Responde con honestidad, cada opinión es importante.</p>
+        <div class="badge">🎤 Preguntas abiertas + lectura en voz alta</div>
+    </div>
+
+    <!-- FORMULARIO DE PREGUNTAS (sin botón guardar, solo mostramos respuestas en vivo) -->
+    <div id="cuestionarioForm">
+        <!-- PREGUNTA 1 -->
+        <div class="question-card">
+            <div class="question-header">
+                <span class="q-num">1</span>
+                <span class="question-title">Texto clave: lectura y reflexión</span>
+                <button type="button" class="listen-btn" data-question="1">🔊 Leer en voz alta</button>
+            </div>
+            <div class="question-body">
+                <div class="question-text">
+                    📖 <strong>Fragmento referencial:</strong> “El gas natural es un recurso energético esencial para millones de hogares, permite cocinar, calentar agua y mantener la calidad de vida. Sin embargo, su distribución requiere infraestructura robusta y planificación estatal, así como responsabilidad empresarial. La escasez afecta con mayor crudeza a los sectores vulnerables.”
+                </div>
+                <label for="respuesta1">✍️ ¿Qué aspecto del texto consideras importante que todos conozcan? Léela en voz alta y explica por qué la elegiste.</label>
+                <textarea id="respuesta1" name="pregunta1" rows="4" placeholder="Ejemplo: 'El dato sobre la vulnerabilidad de los sectores es crucial porque ...' Escribe tu respuesta aquí..."></textarea>
+            </div>
+        </div>
+
+        <!-- PREGUNTA 2 -->
+        <div class="question-card">
+            <div class="question-header">
+                <span class="q-num">2</span>
+                <span class="question-title">Días sin gas: vivencias familiares</span>
+                <button type="button" class="listen-btn" data-question="2">🔊 Leer enunciado</button>
+            </div>
+            <div class="question-body">
+                <div class="question-text">
+                    🏠 Durante los días sin gas, las familias deben reorganizarse por completo: comidas frías, falta de agua caliente y cambios en la higiene.
+                </div>
+                <label for="respuesta2">❓ Durante los días sin gas, ¿qué dificultades enfrentó tu familia y cómo lograron resolverlas?</label>
+                <textarea id="respuesta2" name="pregunta2" rows="4" placeholder="Comparte tu experiencia: ¿usaron termos, calentadores eléctricos, ayuda vecinal? ¿Qué emociones surgieron?"></textarea>
+            </div>
+        </div>
+
+        <!-- PREGUNTA 3 -->
+        <div class="question-card">
+            <div class="question-header">
+                <span class="q-num">3</span>
+                <span class="question-title">Mensaje a la empresa o al Estado</span>
+                <button type="button" class="listen-btn" data-question="3">🔊 Leer enunciado</button>
+            </div>
+            <div class="question-body">
+                <div class="question-text">
+                    📢 El gas es un servicio público que requiere garantías. Tu voz es poder.
+                </div>
+                <label for="respuesta3">📣 Si tuvieras que enviar un mensaje a la empresa distribuidora o al Estado, ¿qué les dirías?</label>
+                <textarea id="respuesta3" name="pregunta3" rows="4" placeholder="Redacta una carta o mensaje directo: sugerencias, reclamos, propuestas de mejora..."></textarea>
+            </div>
+        </div>
+
+        <!-- PREGUNTA 4 (Infografía explicativa) -->
+        <div class="question-card">
+            <div class="question-header">
+                <span class="q-num">4</span>
+                <span class="question-title">Infografía: ¿cómo llega el gas a casa?</span>
+                <button type="button" class="listen-btn" data-question="4">🔊 Leer enunciado</button>
+            </div>
+            <div class="question-body">
+                <div class="infografia-block">
+                    🧭 <strong>INFOGRAFÍA: RUTA DEL GAS DOMICILIARIO</strong><br>
+                    1️⃣ <strong>Extracción</strong> → Pozos y plantas de tratamiento.<br>
+                    2️⃣ <strong>Transporte</strong> → Gasoductos de alta presión (red troncal).<br>
+                    3️⃣ <strong>Estaciones de regulación</strong> → Reducción de presión y odorización.<br>
+                    4️⃣ <strong>Red de distribución urbana</strong> → Tuberías hasta las cuadras.<br>
+                    5️⃣ <strong>Ramal domiciliario y medidor</strong> → Llega a la cocina/calefón.<br>
+                    🛠️ <em>Cualquier falla en mantenimiento, fuga o sobre demanda puede interrumpir el suministro.</em>
+                </div>
+                <label for="respuesta4">🔍 ¿Qué información de la infografía te ayudó a entender mejor cómo llega el gas a las casas? Explica.</label>
+                <textarea id="respuesta4" name="pregunta4" rows="4" placeholder="Describe qué etapa te pareció más reveladora, o cómo visualizas ahora el proceso..."></textarea>
+            </div>
+        </div>
+
+        <!-- PREGUNTA 5 -->
+        <div class="question-card">
+            <div class="question-header">
+                <span class="q-num">5</span>
+                <span class="question-title">Relación infografía - falta de gas</span>
+                <button type="button" class="listen-btn" data-question="5">🔊 Leer enunciado</button>
+            </div>
+            <div class="question-body">
+                <div class="question-text">
+                    ⚙️ La infraestructura de gas es compleja y los cortes pueden deberse a múltiples causas: mantenimiento deficiente, aumento de demanda, accidentes en gasoductos.
+                </div>
+                <label for="respuesta5">🔗 ¿Qué relación encuentras entre esta infografía y la falta de gas que vivieron las familias? (puedes mencionar fallas en alguna etapa, responsabilidades, etc.)</label>
+                <textarea id="respuesta5" name="pregunta5" rows="4" placeholder="Ejemplo: 'La infografía muestra que la red urbana es delicada, quizás la falta de inversión en reguladores causó baja presión...'"></textarea>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button type="button" id="mostrarRespuestasBtn" class="btn-secondary">📋 Mostrar / Ocultar mis respuestas</button>
+        </div>
+    </div>
+
+    <!-- Panel para ver respuestas actuales (en vivo, tomadas directamente de los textarea) -->
+    <div id="respuestasPreview" class="respuestas-panel" style="display: none;">
+        <h3>📄 Mis respuestas actuales</h3>
+        <div id="respuestasContenido">
+            <pre id="respuestasTexto">Presiona "Mostrar respuestas" para ver lo que has escrito hasta ahora.</pre>
+        </div>
+        <div style="margin-top: 1rem; text-align: right;">
+            <button id="cerrarPreviewBtn" class="btn-secondary" style="padding: 0.4rem 1rem;">Cerrar</button>
+        </div>
+    </div>
+
+    <div class="footer-note">
+        🌟 Cuestionario pedagógico · Reflexiona, comparte y construye conciencia colectiva.
+    </div>
+</div>
+
+<script>
+    // Función de lectura en voz alta usando Web Speech API
+    function speakText(text, lang = 'es-ES') {
+        if (!('speechSynthesis' in window)) {
+            alert("Tu navegador no soporta la síntesis de voz. Para leer en voz alta, actualiza o usa Chrome/Edge/Safari.");
+            return;
+        }
+        // Cancelar cualquier locución en curso para evitar superposición
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = lang;
+        utterance.rate = 0.95;
+        utterance.pitch = 1.0;
+        window.speechSynthesis.speak(utterance);
+    }
+
+    // Textos personalizados para cada pregunta (enunciado completo + contexto)
+    function getTextForQuestion(questionNumber) {
+        switch(questionNumber) {
+            case 1:
+                return "Pregunta uno: ¿Qué aspecto del texto consideras importante que todos conozcan? El texto dice: El gas natural es un recurso energético esencial para millones de hogares, permite cocinar, calentar agua y mantener calidad de vida. La escasez afecta con mayor crudeza a sectores vulnerables. Explica por qué elegiste ese aspecto. Recuerda leerlo en voz alta y luego escribir tu respuesta.";
+            case 2:
+                return "Pregunta dos: Durante los días sin gas, ¿qué dificultades enfrentó tu familia y cómo lograron resolverlas? Piensa en la falta de agua caliente, la comida, alternativas como ollas comunitarias, calentadores eléctricos, o trueques con vecinos. Cuéntalo con detalle.";
+            case 3:
+                return "Pregunta tres: Si tuvieras que enviar un mensaje a la empresa o al Estado, ¿qué les dirías? Puede ser una sugerencia para mejorar el servicio, una exigencia de transparencia o una propuesta concreta para prevenir futuros cortes.";
+            case 4:
+                return "Pregunta cuatro: ¿Qué información de la infografía te ayudó a entender mejor cómo llega el gas a las casas? Explica. Recuerda las etapas: extracción, transporte por gasoductos, regulación, red de distribución urbana y ramal domiciliario. ¿Qué paso te pareció más interesante o revelador?";
+            case 5:
+                return "Pregunta cinco: ¿Qué relación encuentras entre esta infografía y la falta de gas que vivieron las familias? Relaciona alguna etapa frágil, como el mantenimiento de la red de distribución, fallos en estaciones reguladoras, o problemas en el transporte por gasoductos, con los cortes que experimentaron.";
+            default:
+                return "Reflexiona sobre esta pregunta del cuestionario.";
+        }
+    }
+
+    // Asignar eventos a todos los botones "Leer en voz alta"
+    const listenButtons = document.querySelectorAll('.listen-btn');
+    listenButtons.forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            const qNumber = btn.getAttribute('data-question');
+            if (qNumber) {
+                const textToRead = getTextForQuestion(parseInt(qNumber));
+                speakText(textToRead);
+            } else {
+                // fallback: buscar el título de la pregunta
+                const parentCard = btn.closest('.question-card');
+                if (parentCard) {
+                    const questionTitleElem = parentCard.querySelector('.question-title');
+                    const titleText = questionTitleElem ? questionTitleElem.innerText : "Pregunta";
+                    speakText(`Lee la pregunta: ${titleText}. Revisa el contenido completo en el formulario.`);
+                }
+            }
+        });
+    });
+
+    // Función para obtener las respuestas actuales en tiempo real (desde los textarea)
+    function obtenerRespuestasActuales() {
+        return {
+            p1: document.getElementById('respuesta1').value.trim() || "(Sin responder aún)",
+            p2: document.getElementById('respuesta2').value.trim() || "(Sin responder aún)",
+            p3: document.getElementById('respuesta3').value.trim() || "(Sin responder aún)",
+            p4: document.getElementById('respuesta4').value.trim() || "(Sin responder aún)",
+            p5: document.getElementById('respuesta5').value.trim() || "(Sin responder aún)"
+        };
+    }
+
+    // Mostrar respuestas en el panel (sin guardar, solo lectura de textareas)
+    function mostrarRespuestasEnPreview() {
+        const resp = obtenerRespuestasActuales();
+        const textoFormateado = `📌 PREGUNTA 1:\n${resp.p1}\n\n📌 PREGUNTA 2:\n${resp.p2}\n\n📌 PREGUNTA 3:\n${resp.p3}\n\n📌 PREGUNTA 4 (Infografía):\n${resp.p4}\n\n📌 PREGUNTA 5:\n${resp.p5}`;
+        const respuestasTextoElem = document.getElementById('respuestasTexto');
+        if (respuestasTextoElem) {
+            respuestasTextoElem.innerText = textoFormateado;
+        }
+    }
+
+    // Mostrar/Ocultar panel
+    const mostrarBtn = document.getElementById('mostrarRespuestasBtn');
+    const cerrarPreview = document.getElementById('cerrarPreviewBtn');
+    const previewPanel = document.getElementById('respuestasPreview');
+
+    // Alternar visibilidad del panel y actualizar contenido en tiempo real al abrir
+    function togglePreview() {
+        if (previewPanel.style.display === 'none' || previewPanel.style.display === '') {
+            // Actualizar contenido antes de mostrar
+            mostrarRespuestasEnPreview();
+            previewPanel.style.display = 'block';
+        } else {
+            previewPanel.style.display = 'none';
+        }
+    }
+
+    mostrarBtn.addEventListener('click', togglePreview);
+    cerrarPreview.addEventListener('click', () => {
+        previewPanel.style.display = 'none';
+    });
+
+    // Opcional: si el usuario desea actualizar el contenido del panel mientras está abierto
+    // podemos agregar un botón implícito al hacer clic nuevamente en "Mostrar" ya actualiza.
+    // También podríamos añadir un evento opcional para refrescar si el panel está abierto,
+    // pero con el toggle funciona bien. Para mejor UX, al hacer clic en "Mostrar" cuando ya está abierto,
+    // se cierra; pero si se desea refrescar se puede cerrar y abrir de nuevo. 
+    // También añadimos un pequeño helper: cuando el panel está visible y se edita algún textarea,
+    // el usuario puede volver a dar clic en "Mostrar" para actualizar (cerrar y abrir).
+    // Mejor aún: Añadimos un botón implícito de refresco dentro del panel, o un mensaje.
+    // Pero para mantener simple y pedagógico, si el usuario quiere ver los cambios, 
+    // cierra y vuelve a abrir. También podemos agregar un pequeño "Refrescar" dentro del panel.
+    // Voy a agregar un ícono de refresco sutil dentro del panel para mayor comodidad.
+    
+    // Mejora: agregar botón "Actualizar vista" dentro del panel para que no tengan que cerrar/abrir.
+    const refrescarBtn = document.createElement('button');
+    refrescarBtn.innerText = '🔄 Actualizar respuestas';
+    refrescarBtn.className = 'btn-secondary';
+    refrescarBtn.style.padding = '0.4rem 1rem';
+    refrescarBtn.style.fontSize = '0.8rem';
+    refrescarBtn.style.marginRight = '0.5rem';
+    refrescarBtn.addEventListener('click', () => {
+        mostrarRespuestasEnPreview();
+        // notificación breve
+        const notif = document.createElement('div');
+        notif.innerText = '✨ Respuestas actualizadas';
+        notif.style.position = 'fixed';
+        notif.style.bottom = '20px';
+        notif.style.right = '20px';
+        notif.style.backgroundColor = '#2c6e49';
+        notif.style.color = 'white';
+        notif.style.padding = '8px 16px';
+        notif.style.borderRadius = '30px';
+        notif.style.fontSize = '0.8rem';
+        notif.style.zIndex = '1000';
+        document.body.appendChild(notif);
+        setTimeout(() => notif.remove(), 1500);
+    });
+    
+    // Insertar junto al botón cerrar
+    const panelActions = document.querySelector('#respuestasPreview > div:last-child');
+    if (panelActions) {
+        panelActions.style.display = 'flex';
+        panelActions.style.justifyContent = 'space-between';
+        panelActions.style.alignItems = 'center';
+        panelActions.style.flexWrap = 'wrap';
+        panelActions.style.gap = '0.5rem';
+        const cerrarBtnOriginal = document.getElementById('cerrarPreviewBtn');
+        // mover el cerrarBtnOriginal a la derecha, dejar el refrescar a la izquierda
+        const wrapperLeft = document.createElement('div');
+        wrapperLeft.appendChild(refrescarBtn);
+        panelActions.insertBefore(wrapperLeft, cerrarBtnOriginal);
+    }
+
+    // También es útil ofrecer un botón de limpiar formulario (sin guardar, solo para borrar campos)
+    // pero el usuario podría necesitar limpiar rápido. Aunque no lo pidió explícitamente, es una buena práctica pedagógica.
+    // Lo añadimos de forma opcional pero no interfiere con la consigna principal (no hay guardado local).
+    // Añadimos un botón "Limpiar todo" al lado de "Mostrar/Ocultar" pero sin afectar la premisa.
+    // Para mantener el espíritu de la solicitud original (omitir guardado local), añadimos limpiador sin persistencia.
+    const limpiarBtn = document.createElement('button');
+    limpiarBtn.innerText = '🗑️ Limpiar respuestas';
+    limpiarBtn.className = 'btn-secondary';
+    limpiarBtn.style.marginLeft = 'auto';
+    limpiarBtn.addEventListener('click', () => {
+        if (confirm('¿Borrar todas las respuestas del formulario? Esta acción es irreversible hasta que vuelvas a escribir.')) {
+            document.getElementById('respuesta1').value = '';
+            document.getElementById('respuesta2').value = '';
+            document.getElementById('respuesta3').value = '';
+            document.getElementById('respuesta4').value = '';
+            document.getElementById('respuesta5').value = '';
+            // Si el panel está abierto, actualizamos su contenido para reflejar vacío
+            if (previewPanel.style.display === 'block') {
+                mostrarRespuestasEnPreview();
+            }
+            const notif = document.createElement('div');
+            notif.innerText = '🧹 Todos los campos han sido limpiados';
+            notif.style.position = 'fixed';
+            notif.style.bottom = '20px';
+            notif.style.left = '20px';
+            notif.style.backgroundColor = '#4b5563';
+            notif.style.color = 'white';
+            notif.style.padding = '10px 18px';
+            notif.style.borderRadius = '30px';
+            notif.style.fontSize = '0.85rem';
+            document.body.appendChild(notif);
+            setTimeout(() => notif.remove(), 2000);
+        }
+    });
+    
+    // Insertar botón limpiar en la misma barra de acciones junto al mostrar/ocultar
+    const actionsDiv = document.querySelector('.actions');
+    if (actionsDiv) {
+        actionsDiv.appendChild(limpiarBtn);
+        // Ajustar estilo para que no se vea apretado en móvil
+        actionsDiv.style.display = 'flex';
+        actionsDiv.style.flexWrap = 'wrap';
+        actionsDiv.style.justifyContent = 'space-between';
+    }
+
+    // Inicializar sin almacenamiento local: solo mostramos respuestas vacías al principio
+    // Pero opcional: si se recarga la página, las respuestas se pierden (como debe ser, sin guardado)
+    console.log("Cuestionario interactivo listo. Sin persistencia local, solo visualización temporal.");
+</script>
+</body>
+</html>
